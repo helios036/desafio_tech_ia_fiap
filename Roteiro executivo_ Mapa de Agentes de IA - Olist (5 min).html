@@ -1,0 +1,152 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><style>
+@page {
+    size: A4;
+    margin: 2.2cm 2.4cm;
+    @top-center { content: string(doctitle); font-family: 'Noto Sans', 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: #999; }
+    @bottom-center { content: counter(page); font-family: 'Noto Sans', 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 9pt; color: #999; }
+}
+@page :first { @top-center { content: none; } @bottom-center { content: none; } }
+@page cover { margin: 2.4cm; @top-center { content: none; } @bottom-center { content: none; } }
+
+body {
+    font-family: 'Noto Serif', 'Liberation Serif', 'DejaVu Serif', serif;
+    font-size: 11pt;
+    line-height: 1.55;
+    color: #1a1a1a;
+}
+body p, body li { text-align: left; }
+h1.doc-title { string-set: doctitle content(); }
+h1, h2, h3 { break-after: avoid; }
+figure, table, pre { break-inside: avoid; }
+
+p { margin: 0 0 0.7em; orphans: 3; widows: 3; }
+
+ul, ol { margin: 0 0 0.7em 1.4em; }
+li { margin: 0 0 0.2em; }
+hr { border: none; border-top: 0.5pt solid #bbb; width: 30%; margin: 1.6em auto; }
+code { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; font-size: 10pt; background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
+pre { font-family: 'Liberation Mono', 'DejaVu Sans Mono', monospace; background: #f6f6f6; padding: 11px 13px; border-radius: 5px; white-space: pre-wrap; font-size: 10pt; line-height: 1.45; text-align: left; }
+pre code { background: none; padding: 0; }
+blockquote { margin: 0.8em 0; padding: 0.2em 0 0.2em 1em; border-left: 3px solid #1f3a5f33; color: #555; font-style: italic; }
+/* Images span up to the content width, block-level + centered. Charts are
+   rendered page-width (see _size_chart_spec), so max-width:100% makes them fill
+   the page like the UI shows them; an uploaded image keeps its natural size
+   (never upscaled past the content width). The height cap keeps a very tall
+   image (a long screenshot) from taking a whole page. */
+img { max-width: 100%; max-height: 20cm; display: block; margin: 0.8em auto; }
+figure { margin: 1.1em 0; }
+figure img { margin: 0 auto; }
+body { counter-reset: fig; }
+figure.fig-captioned { counter-increment: fig; }
+figcaption::before { content: "Figure " counter(fig) " — "; }
+
+div.cover { page: cover; page-break-after: always; }
+div.cover .cover-inner { padding-top: 7.6cm; }
+div.cover .cover-rule { width: 60px; height: 3px; background: #1f3a5f; margin: 0 0 1.4em; }
+div.cover h1.doc-title { font-size: 30pt; text-align: left; border: none; padding: 0; margin: 0 0 0.35em; }
+div.cover p.subtitle { text-align: left; }
+
+nav.toc { margin: 0 0 1.8em; padding-bottom: 1em; border-bottom: 0.5pt solid #ccc; }
+nav.toc.toc-break { page-break-after: always; border-bottom: none; }
+nav.toc .toc-entry { margin: 0.18em 0; }
+nav.toc .toc-l3 { margin-left: 1.2em; font-size: 88%; color: #555; }
+nav.toc a { text-decoration: none; color: inherit; }
+
+
+
+h1 { font-family: 'Noto Sans', 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 25pt; font-weight: 700; letter-spacing: -0.3px; line-height: 1.15; text-align: center; color: #1a1a1a; margin: 0 0 0.2em; }
+p.subtitle { font-family: 'Noto Sans', 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 12.5pt; font-weight: 400; color: #555; text-align: center; margin: 0 0 0.4em; }
+header.title-block { padding-bottom: 0.9em; border-bottom: 0.5pt solid #999; margin: 0 0 1.7em; }
+h2 { font-family: 'Noto Sans', 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 14.5pt; font-weight: 700; color: #1f3a5f; margin: 1.5em 0 0.5em; padding-bottom: 0.35em; border-bottom: 1px solid #ddd; }
+h3 { font-family: 'Noto Sans', 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 11.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #333; margin: 1.3em 0 0.35em; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 10pt; }
+th { font-family: 'Noto Sans', 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; text-align: left; padding: 6px 10px; border-bottom: 2px solid #1f3a5f; }
+td { padding: 6px 10px; border-bottom: 0.5pt solid #ccc; text-align: left; }
+figcaption { font-family: 'Noto Sans', 'Liberation Sans', 'DejaVu Sans', sans-serif; font-size: 9pt; color: #555; text-align: center; margin-top: 0.6em; }
+
+</style></head><body><header class="title-block"><h1 class="doc-title">Roteiro executivo: Mapa de Agentes de IA - Olist (5 min)</h1><p class="subtitle">Tech Challenge Fase 1, Agentic AI, Olist Intelligent Marketplace</p></header><h2 id="bloco-1-abertura-000-a-030">Bloco 1: Abertura (0:00 a 0:30)</h2>
+<p><strong>Slide 1: Título</strong></p>
+<ul>
+<li>Mapa de Agentes de IA para o Marketplace Olist</li>
+<li>Consultoria estratégica baseada em dados (2016 a 2018, ~100 mil pedidos)</li>
+</ul>
+<p><strong>Fala:</strong> "Nesta apresentação, mostro onde a Olist perde satisfação do cliente e quais agentes de IA podem atacar esses problemas. A análise usa o histórico público de cerca de 100 mil pedidos."</p>
+<h2 id="bloco-2-o-problema-central-030-a-130">Bloco 2: O problema central (0:30 a 1:30)</h2>
+<p><strong>Slide 2: Atraso derruba a satisfação</strong></p>
+<ul>
+<li>Nota média de review: 4,29 no prazo, 3,29 com atraso leve, 2,10 moderado e 1,70 severo</li>
+<li>14,7% das avaliações são notas 1 ou 2</li>
+</ul>
+<p><strong>Fala:</strong> "O atraso é o fator mais visível. Quanto maior o atraso, menor a nota. Com atraso severo, a nota média cai de 4,3 para 1,7. Porém, o atraso não explica tudo: a maioria das notas baixas vem de pedidos entregues no prazo, então outros fatores também pesam."</p>
+<h2 id="bloco-3-onde-estao-os-riscos-130-a-245">Bloco 3: Onde estão os riscos (1:30 a 2:45)</h2>
+<p><strong>Slide 3: Geografia e vendedores</strong></p>
+<ul>
+<li>Estados do Norte e Nordeste (AL, MA, SE, PI, CE) têm atraso 2 a 3 vezes acima da média de 6,8%</li>
+<li>Entregas interestaduais atrasam 7,8%, contra 4,4% nas intraestaduais</li>
+<li>10% dos vendedores (309 de 3.095) concentram 67,5% da receita</li>
+<li>Alguns vendedores relevantes têm atraso entre 27% e 50%</li>
+</ul>
+<p><strong>Slide 4: Sazonalidade</strong></p>
+<ul>
+<li>Atraso sobe para 12,4% em nov/2017, 14,1% em fev/2018 e 19,0% em mar/2018</li>
+<li>O relatório indica associação com picos de demanda, mas ainda não comprova causa</li>
+</ul>
+<p><strong>Fala:</strong> "O risco não é uniforme. Rotas longas e regiões específicas atrasam muito mais. Poucos vendedores concentram a maior parte da receita, então um problema com eles afeta a plataforma inteira. Nos picos de demanda, como novembro, fevereiro e março, o atraso sobe de forma clara."</p>
+<h2 id="bloco-4-prazos-e-tempo-de-espera-245-a-320">Bloco 4: Prazos e tempo de espera (2:45 a 3:20)</h2>
+<p><strong>Slide 5: Prazo prometido versus realidade</strong></p>
+<ul>
+<li>Mediana: entrega 12 dias antes do prazo prometido</li>
+<li>Tempo total de espera tem relação mais forte com a nota (-0,234) do que o desvio do prazo (-0,176)</li>
+</ul>
+<p><strong>Fala:</strong> "Curiosamente, a maioria dos pedidos chega antes do prazo. Isso sugere prazos prometidos folgados demais, o que pode afetar a conversão no checkout. Além disso, o que o cliente sente é o tempo total de espera, não só o desvio do prazo."</p>
+<h2 id="bloco-5-oportunidades-e-agentes-propostos-320-a-420">Bloco 5: Oportunidades e agentes propostos (3:20 a 4:20)</h2>
+<p><strong>Slide 6: Mapa de agentes</strong></p>
+<table>
+<thead>
+<tr>
+<th>Agente</th>
+<th>Função</th>
+<th>Impacto esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Risco de Entrega</td>
+<td>Prever atraso no momento da compra e disparar alertas</td>
+<td>Reduzir atraso e proteger a nota</td>
+</tr>
+<tr>
+<td>Inteligência de Reviews</td>
+<td>Classificar comentários e extrair causas raiz</td>
+<td>Entender motivos das notas baixas</td>
+</tr>
+<tr>
+<td>Performance de Vendedores</td>
+<td>Monitorar sellers de risco e priorizar SLAs</td>
+<td>Proteger a receita concentrada</td>
+</tr>
+<tr>
+<td>Atendimento ao Cliente</td>
+<td>Responder consultas recorrentes sobre pedidos</td>
+<td>Reduzir custo e tempo de resposta</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fala:</strong> "Propomos quatro agentes. O de Risco de Entrega é a prioridade, porque ataca a relação mais forte com a satisfação. Os demais tratam causas, vendedores e atendimento."</p>
+<h2 id="bloco-6-recomendacoes-e-proximos-passos-420-a-500">Bloco 6: Recomendações e próximos passos (4:20 a 5:00)</h2>
+<p><strong>Slide 7: Recomendações</strong></p>
+<ol>
+<li>Priorizar o Agente de Risco de Entrega</li>
+<li>Testar ajustes de prazo em um grupo de pedidos antes de escalar</li>
+<li>Usar IA generativa com revisão humana, especialmente em ações contra vendedores</li>
+<li>Investigar a sazonalidade antes de atribuir causa</li>
+<li>Completar arquitetura conceitual e prompts dos agentes</li>
+</ol>
+<p><strong>Fala:</strong> "Recomendo começar pelo Agente de Risco de Entrega, validar com testes controlados e manter revisão humana nas decisões sensíveis. Obrigado."</p>
+<h2 id="dicas-de-gravacao">Dicas de gravação</h2>
+<ul>
+<li>Mantenha um slide por fala, com no máximo 4 a 5 bullets</li>
+<li>Use os números-chave como destaque visual: <strong>4,3 para 1,7</strong>, <strong>6,8%</strong>, <strong>67,5%</strong>, <strong>12 dias</strong></li>
+<li>Deixe claro que correlações são associações, não causas</li>
+<li>Encerre com a recomendação principal, que é o que a audiência deve lembrar</li>
+</ul></body></html>
