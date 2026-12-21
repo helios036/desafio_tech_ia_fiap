@@ -1,6 +1,6 @@
 ---
 title: "Mapa de Agentes de IA — Olist Intelligent Marketplace"
-subtitle: "Tech Challenge Fase 1 — Agentic AI"
+subtitle: "Base consolidada para evolução do projeto na Fase 2 — Agentic AI"
 date: today
 format:
   html:
@@ -23,6 +23,44 @@ format:
     pdf-engine: xelatex
     include-in-header: styles/preamble.tex
 ---
+
+
+## Síntese executiva
+
+### Decisão proposta
+
+A análise histórica da Olist aponta a **operação logística e a experiência de entrega** como a oportunidade prioritária para aprofundamento. O atraso está associado a notas médias menores, o tempo total de entrega também apresenta associação negativa com a satisfação e há diferenças relevantes entre rotas, períodos e vendedores.
+
+A recomendação nesta etapa é estruturar uma frente de inteligência logística que combine sinais de risco por pedido, leitura das avaliações e acompanhamento de vendedores. O Atendimento ao Cliente atua como canal de comunicação e resolução, utilizando informações operacionais autorizadas e escalando exceções.
+
+### Tese de valor
+
+| Problema observado | Resposta proposta | Valor a medir na operação |
+|---|---|---|
+| Atrasos e grande variação entre rotas/períodos | Agente de Risco de Entrega | Taxa de atraso, antecedência do alerta, tempo total de entrega e precisão da previsão |
+| Reviews negativos e texto não estruturado | Agente de Inteligência de Reviews | Tempo para identificar causas, concordância da classificação e recorrência de problemas |
+| Desempenho heterogêneo entre vendedores | Agente de Performance de Vendedores | Tempo de identificação de risco, evolução dos indicadores e adesão aos planos de melhoria |
+| Consultas sobre pedidos e entregas | Agente de Atendimento ao Cliente | Tempo de primeira resposta, resolução no primeiro contato, taxa de escalonamento e satisfação |
+
+Os indicadores acima são **métricas propostas para validação futura**, não resultados já alcançados. O dataset público não contém dados de custo de atendimento, volume de chamados, conversão no checkout ou resultados de intervenções; portanto, não permite quantificar esses ganhos neste momento.
+
+### O que os dados permitem afirmar — e o que ainda precisa ser validado
+
+- **Observado:** 6,8% dos pedidos entregues tiveram atraso, e a nota média foi menor nos grupos com atraso mais elevado.
+- **Observado:** a mediana do tempo de entrega foi de 10 dias; o percentil 90 foi de 23 dias.
+- **Observado:** a taxa de atraso variou por estado, tipo de rota e mês de compra.
+- **Hipótese:** alertas preventivos e intervenções operacionais podem reduzir atrasos e avaliações negativas.
+- **Hipótese:** respostas automatizadas podem reduzir esforço e tempo de atendimento.
+- **A validar:** desempenho preditivo em dados não utilizados no desenvolvimento, custos, adoção pelos times e impacto causal sobre os indicadores.
+
+### Encadeamento do diagnóstico até a solução
+
+1. **Diagnóstico:** análise de pedidos, entregas, reviews, vendedores, pagamentos, produtos e geolocalização.
+2. **Evidência:** identificação de padrões de atraso, satisfação, concentração de receita e diferenças entre grupos.
+3. **Oportunidade:** definição de problemas que podem ser apoiados por análise preditiva, IA generativa e fluxos de decisão.
+4. **Agentes:** atribuição de objetivos, usuários, entradas, saídas, limites e pontos de validação humana.
+5. **Arquitetura conceitual:** organização das fontes, preparação de dados, agentes, integrações e áreas consumidoras.
+6. **Validação futura:** definição de linha de base, métricas, piloto e critérios para escalar.
 
 ## Contexto
 
@@ -180,12 +218,15 @@ de uma média geral de 6,8%. A sazonalidade deve, portanto, ser considerada como
   para comunicação proativa), Time Comercial/Produto (ajusta a promessa de prazo no checkout),
   cliente final (notificação antecipada em vez de surpresa negativa, e prazo mais realista na compra).
 
+**Benefício esperado**
+: Antecipar a identificação de pedidos com risco, apoiar a priorização de atuação logística e permitir comunicação mais contextualizada ao cliente. A redução efetiva de atrasos, o ganho de antecedência e a precisão dos alertas deverão ser medidos em piloto.
+
 **Resultado esperado**
 - Identificação do pedido.
 - Nível de risco: baixo, médio ou alto.
 - Principais fatores associados ao risco.
 - Ação preventiva recomendada.
-- Estimativa de prazo ou data de entrega, quando houver dados suficientes para calculá-la.
+- Estimativa de prazo ou data de entrega, somente quando houver dados operacionais suficientes e autorizados.
 - Indicação de quando é necessário acompanhamento humano.
 
 
@@ -304,7 +345,7 @@ deverá ser medido após a implementação.
 
 ## Escopo e limitações da análise
 
-A análise utiliza dados históricos do marketplace Olist, referentes ao período de 2016 a 2018, com aproximadamente 99 mil pedidos.
+A análise utiliza dados históricos do marketplace Olist, referentes ao período de 04/09/2016 a 17/10/2018, com 99.441 pedidos. As métricas de entrega consideram pedidos entregues e com datas necessárias disponíveis; os denominadores podem variar entre análises.
 
 Os resultados identificam padrões e associações observados nesse conjunto de dados, mas não comprovam relações causais nem garantem que os mesmos comportamentos ocorram atualmente.
 
@@ -314,322 +355,348 @@ Alguns benefícios, como redução de custos de atendimento, aumento de convers�
 
 ## Arquitetura Conceitual
 
-A arquitetura conceitual proposta integra as principais fontes de dados da Olist aos quatro agentes de IA definidos
-neste projeto. Os agentes possuem responsabilidades complementares, atuam em diferentes frentes do negócio e
-podem compartilhar informações para apoiar decisões operacionais e estratégicas.
+### Visão geral
 
-A proposta está organizada em três camadas conceituais: **fontes de dados**, **agentes de IA** e **áreas de negócio
-e usuários finais**. Essa organização permite visualizar de forma executiva quais informações alimentam os agentes,
-quais resultados são produzidos e como esses resultados podem apoiar diferentes áreas da operação.
+A arquitetura representa uma **proposta conceitual**. O dataset Olist é histórico e não equivale a uma integração operacional em tempo real. Para uma implantação, seriam necessárias fontes atualizadas de pedidos, eventos logísticos, cadastro de vendedores, políticas e base de conhecimento.
 
-### Fontes de dados
-
-As fontes abaixo representam os principais conjuntos de informações utilizados pelos agentes propostos, com base
-nos dados disponíveis no dataset da Olist.
-
-- Pedidos e status operacionais
-- Clientes e localização
-- Produtos e categorias
-- Pagamentos
-- Entregas e prazos
-- Reviews e avaliações
-- Vendedores
-- Geolocalização
-
-Além dos dados históricos do dataset, uma implementação real poderia utilizar fontes operacionais complementares,
-como **políticas de atendimento, regras de troca e devolução e base de conhecimento**, especialmente para suportar
-o Agente de Atendimento ao Cliente. Essas fontes são propostas para a solução e **não fazem parte do dataset público
-analisado neste projeto**.
-
-### Fluxo conceitual
-
-A arquitetura apresenta os quatro agentes como componentes complementares da mesma camada de inteligência. Cada
-agente possui uma responsabilidade própria e pode consumir diferentes fontes de dados, enquanto os resultados
-produzidos podem ser compartilhados entre agentes ou direcionados diretamente às áreas de negócio.
+### Pipeline de dados e informação
 
 ```text
-┌─────────────────────────────────────────────────────────────────────┐
-│                         FONTES DE DADOS                             │
-├─────────────────────────────────────────────────────────────────────┤
-│ Pedidos │ Clientes │ Produtos │ Pagamentos │ Entregas │ Reviews    │
-│ Vendedores │ Geolocalização │ Base de conhecimento e políticas*   │
-└─────────────────────────────────────────────────────────────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                         AGENTES DE IA                               │
-├──────────────────┬──────────────────┬──────────────────┬────────────┤
-│ Inteligência de  │ Risco de         │ Performance de   │ Atendimento│
-│ Reviews          │ Entrega          │ Vendedores       │ ao Cliente │
-└──────────────────┴──────────────────┴──────────────────┴────────────┘
-                                │
-                                ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                    ÁREAS E USUÁRIOS DO NEGÓCIO                      │
-├─────────────────────────────────────────────────────────────────────┤
-│ Qualidade/CX │ Logística/Operações │ Seller Success │ Marketplace  │
-│ Atendimento │ Gestão de Categorias │ Produto/Comercial │ Diretoria │
-│ Cliente final                                                   │
-└─────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────┐
+│ 1. FONTES                                                      │
+│ Pedidos | Itens | Pagamentos | Reviews | Produtos | Sellers   │
+│ Clientes | Geolocalização | Eventos logísticos* | Políticas*  │
+└──────────────────────────────┬────────────────────────────────┘
+                               ▼
+┌───────────────────────────────────────────────────────────────┐
+│ 2. INGESTÃO                                                    │
+│ Cargas periódicas / APIs / eventos (a definir no desenho da   │
+│ Fase 2). Identificação da origem, data e versão dos dados.     │
+└──────────────────────────────┬────────────────────────────────┘
+                               ▼
+┌───────────────────────────────────────────────────────────────┐
+│ 3. QUALIDADE E TRATAMENTO                                      │
+│ Validação de esquema | deduplicação | tratamento de nulos     │
+│ padronização de datas/IDs | checagem de consistência          │
+│ segregação de registros inválidos e registro de linhagem      │
+└──────────────────────────────┬────────────────────────────────┘
+                               ▼
+┌───────────────────────────────────────────────────────────────┐
+│ 4. CAMADA DE DADOS PREPARADOS                                  │
+│ Visões por pedido, entrega, review e vendedor                  │
+│ Indicadores históricos | features | documentos autorizados     │
+│ Controle de acesso e atualização                               │
+└──────────────────────────────┬────────────────────────────────┘
+                               ▼
+┌───────────────────────────────────────────────────────────────┐
+│ 5. AGENTES E SERVIÇOS DE APOIO                                 │
+│ Reviews | Risco de Entrega | Performance de Vendedores         │
+│ Atendimento ao Cliente                                         │
+│ Modelos analíticos/preditivos como ferramentas dos agentes     │
+└──────────────────────────────┬────────────────────────────────┘
+                               ▼
+┌───────────────────────────────────────────────────────────────┐
+│ 6. ORQUESTRAÇÃO, CONTROLES E AÇÕES                             │
+│ Regras de encaminhamento | logs | limites | fallback           │
+│ aprovação humana para decisões de impacto                     │
+└──────────────────────────────┬────────────────────────────────┘
+                               ▼
+┌───────────────────────────────────────────────────────────────┐
+│ 7. CONSUMIDORES                                                │
+│ Logística | CX | Seller Success | Marketplace | Cliente        │
+│ Painéis, alertas, recomendações e respostas                    │
+└──────────────────────────────┬────────────────────────────────┘
+                               │
+                               └──── feedback e monitoramento ───►
+                                      qualidade / regras / dados
 ```
 
-* Fonte complementar proposta para uma implementação real; não faz parte do dataset público analisado.
+* Fontes operacionais complementares propostas; não fazem parte do dataset público analisado.
 
+### Fontes, disponibilidade e uso
 
-### Entradas, saídas e usuários
+| Fonte | Disponibilidade no projeto | Uso proposto |
+|---|---|---|
+| Pedidos, itens e pagamentos | Dataset histórico | Contexto do pedido, valor e composição |
+| Reviews | Dataset histórico | Nota, comentário e sinais de experiência |
+| Produtos e categorias | Dataset histórico | Contexto da compra e análise por categoria |
+| Vendedores | Dataset histórico | Histórico e indicadores por seller |
+| Clientes e geolocalização | Dataset histórico | Origem/destino e segmentação geográfica |
+| Eventos logísticos atualizados | Não disponíveis no dataset | Atualização de status e alertas operacionais |
+| Políticas e base de conhecimento | Não disponíveis no dataset | Respostas seguras do Atendimento ao Cliente |
 
-A tabela apresenta, em visão executiva, as principais informações recebidas e produzidas por cada agente e os
-usuários que podem utilizar seus resultados.
+### Responsabilidades e trocas entre agentes
 
-| Agente | Entradas principais | Saídas principais | Usuários envolvidos |
+| Agente | Entradas principais | Saídas principais | Consumidor / decisão |
 |---|---|---|---|
-| **Inteligência de Reviews** | Notas e comentários dos clientes; dados do pedido; produto; categoria; vendedor; informações de entrega | Classificação dos principais motivos de satisfação ou insatisfação; padrões recorrentes; resumos e alertas | Qualidade/CX; gestão de categorias; gestão de vendedores; diretoria |
-| **Risco de Entrega** | Origem e destino; vendedor; categoria; quantidade de itens; frete; prazo estimado; histórico de entregas; período do pedido | Nível de risco de atraso; fatores associados ao risco; alertas preventivos; recomendação de ação | Logística; Operações; Atendimento ao Cliente |
-| **Performance de Vendedores** | Volume de pedidos; taxa de atraso; avaliações; comentários; histórico do vendedor; comparação com o marketplace | Indicadores de performance; sinais de risco operacional; possíveis causas; recomendações de melhoria | Seller Success; Marketplace; gestão de vendedores |
-| **Atendimento ao Cliente** | Pedido; status; prazo estimado; pagamento; produto; sinais de risco de entrega; informações provenientes dos demais agentes; políticas e base de conhecimento | Resposta contextualizada ao cliente; orientação; identificação de casos críticos; escalonamento para atendimento humano | Cliente final; Atendimento ao Cliente |
+| Inteligência de Reviews | Nota, comentário, pedido, produto, vendedor e entrega | Classificação, evidências textuais, temas recorrentes e resumo | Qualidade/CX; sinais agregados para Seller Success |
+| Risco de Entrega | Rota, vendedor, categoria, itens, prazo e histórico | Probabilidade/faixa de risco, fatores, confiança e alerta | Logística/Operações; sinal contextual ao Atendimento |
+| Performance de Vendedores | Volume, atraso, notas, reviews e histórico | Indicadores, alertas de risco e recomendação fundamentada | Seller Success; score/indicadores podem alimentar o Risco de Entrega |
+| Atendimento ao Cliente | Pedido atualizado, política vigente e sinais operacionais | Resposta, justificativa, fonte consultada ou escalonamento | Cliente final e equipe humana |
 
+### Regras de governança e fallback
 
-## Como os agentes se conectam
+- O agente deve informar quando não houver dados suficientes; não deve completar lacunas com suposições.
+- Falha de integração, indisponibilidade de fonte ou divergência entre sistemas deve interromper a resposta automatizada e gerar encaminhamento.
+- Decisões comerciais sobre vendedores, reembolsos excepcionais e reclamações graves exigem aprovação humana.
+- O Atendimento ao Cliente só pode consultar dados e políticas autorizados para o pedido e para o perfil do usuário.
+- As saídas devem registrar fontes consultadas, data/hora, versão do agente e justificativa da recomendação.
+- O desempenho deve ser monitorado por precisão, falsos positivos/negativos, taxa de escalonamento, tempo de resposta e satisfação, conforme o caso de uso.
 
-Os agentes podem operar de forma complementar, compartilhando sinais e informações quando isso agregar valor ao
-processo de decisão. As interações abaixo representam possibilidades de integração entre os agentes, e não uma
-dependência obrigatória ou uma sequência fixa de execução.
+### Evolução do diagnóstico: evidências intermediárias
 
-```text
-                   ┌────────────────────────┐
-                   │    Fontes de dados     │
-                   └────────────┬───────────┘
-                                │
-             ┌──────────────────┼──────────────────┐
-             ▼                  ▼                  ▼
-     ┌───────────────┐  ┌────────────────┐  ┌─────────────────┐
-     │ Inteligência  │  │ Risco de       │  │ Performance de  │
-     │ de Reviews    │  │ Entrega        │  │ Vendedores      │
-     └───────┬───────┘  └───────┬────────┘  └────────┬────────┘
-             │                  │                    │
-             │                  ▼                    │
-             │         ┌─────────────────┐            │
-             └────────►│ Atendimento ao  │◄───────────┘
-                       │ Cliente         │
-                       └────────┬────────┘
-                                ▼
-                         Cliente final
-```
+O notebook `notebooks/analise_exploratoria.ipynb` mantém a trilha analítica e os gráficos usados para construir a proposta. Para facilitar a rastreabilidade, os principais artefatos estão organizados assim:
 
+| Evidência / visualização | Seção do notebook | Decisão apoiada |
+|---|---|---|
+| Distribuição de status e período dos pedidos | 2 | Delimitação da base e do universo analisado |
+| Histograma e boxplot do tempo de entrega | 4 | Identificação da cauda longa de entrega |
+| Boxplot do desvio entre prazo prometido e entrega real | 4 | Avaliação da folga dos prazos comunicados |
+| Distribuição das notas e relação atraso × review | 5 | Priorização da experiência de entrega |
+| Categorias com notas mais baixas | 5 | Investigação de problemas por categoria |
+| Indicadores por vendedor | 8 | Necessidade de monitoramento com cautela amostral |
+| Comparação intraestadual × interestadual | 9 | Segmentação geográfica do risco |
+| Correlações de Spearman | 10 | Comparação exploratória de associações |
+| Série mensal de pedidos e atrasos | 11 | Verificação de variação temporal |
 
-### Princípios de funcionamento da arquitetura
-
-A arquitetura foi concebida com foco em complementaridade entre os agentes, evitando dependências rígidas entre
-eles. Cada agente possui uma responsabilidade principal e pode gerar informações para diferentes áreas do negócio.
-
-As decisões e ações de maior impacto permanecem sujeitas à validação humana, especialmente em situações que envolvam
-reclamações críticas, exceções operacionais, políticas comerciais ou decisões que possam afetar diretamente a
-experiência do cliente ou o relacionamento com vendedores.
-
-O Agente de Atendimento ao Cliente deve utilizar informações atualizadas e fontes de conhecimento autorizadas,
-além de possuir critérios claros para escalonamento de situações que não possam ser resolvidas de forma segura ou
-adequada de maneira automatizada.
-
+A análise lexical dos comentários é exploratória. Termos atípicos ou possivelmente associados a ruído, como “lannister”, não devem ser interpretados como tema de negócio sem inspeção dos comentários de origem e validação adicional.
 
 ## Prompts Estruturados
 
-Os prompts a seguir apresentam exemplos iniciais de instruções que
-poderiam ser utilizadas pelos agentes propostos, considerando seus
-objetivos de negócio, os dados disponíveis e os resultados esperados.
+Os exemplos abaixo tornam explícitos **persona, objetivo, atividade, contexto, restrições e formato de saída**. Os campos entre chaves são variáveis que deverão ser preenchidas pela integração. Os prompts não substituem regras de negócio, controles de acesso nem validação humana.
 
 ### Agente de Inteligência de Reviews
 
-**Objetivo do prompt**
+**Persona:** analista sênior de experiência do cliente e qualidade do marketplace.
 
-Identificar os principais motivos de satisfação ou insatisfação dos
-clientes a partir das avaliações e comentários.
+**Objetivo e atividade:** classificar comentários, identificar evidências e sintetizar padrões de satisfação/insatisfação por período, categoria e vendedor.
 
-**Contexto fornecido ao agente**
+**Contexto de entrada:** `review_id`, `order_id`, `review_score`, `review_comment_message`, `product_category`, `seller_id`, `order_date`, `delivery_status`, `delay_days`.
 
-- Nota da avaliação.
-- Comentário do cliente.
-- Dados do pedido.
-- Produto e categoria.
-- Vendedor.
-- Informações de entrega.
-- Data do pedido.
-
-**Instrução principal**
+**Prompt**
 
 ```text
-Você é o Agente de Inteligência de Reviews da Olist.
+Você é o Agente de Inteligência de Reviews da Olist, atuando como analista
+sênior de experiência do cliente e qualidade.
 
-Analise os reviews fornecidos e identifique os principais motivos
-relacionados à satisfação ou insatisfação dos clientes.
+OBJETIVO
+Analisar os reviews recebidos, classificar o motivo principal e identificar
+padrões recorrentes que mereçam investigação pelas equipes responsáveis.
 
-Classifique cada ocorrência de acordo com a causa principal,
-considerando categorias como entrega, produto, atendimento,
-preço ou outros motivos relevantes.
+ATIVIDADES
+1. Leia a nota e o comentário sem presumir informações ausentes.
+2. Classifique o motivo principal em: entrega, produto, atendimento,
+   pagamento, preço/frete, outro ou indeterminado.
+3. Registre até dois motivos secundários quando houver evidência textual.
+4. Extraia um trecho curto do comentário que sustente a classificação.
+5. Sinalize sentimento e criticidade, sem inferir fatos não mencionados.
+6. Em análises agregadas, informe período, volume da amostra e principais
+   padrões por categoria ou vendedor.
 
-Identifique também padrões recorrentes por período, categoria
-ou vendedor.
+REGRAS
+- Não trate correlação como causalidade.
+- Não deduza falha de vendedor apenas pela nota.
+- Se o comentário estiver vazio, ambíguo ou insuficiente, use
+  "indeterminado" e explique a limitação.
+- Não exponha dados pessoais; remova ou mascare identificadores pessoais.
+- Encaminhe linguagem de ameaça, fraude ou risco de segurança para revisão humana.
 
-Não invente informações que não estejam disponíveis nos dados.
-Quando não for possível identificar a causa, classifique-a como
-indeterminada.
+ENTRADA
+{reviews}
 
-Priorize os problemas que apresentem maior recorrência ou impacto
-para a experiência do cliente.
+SAÍDA
+Retorne JSON válido, sem texto fora do objeto:
+{
+  "review_id": "string",
+  "motivo_principal": "entrega|produto|atendimento|pagamento|preco_frete|outro|indeterminado",
+  "motivos_secundarios": ["string"],
+  "sentimento": "positivo|neutro|negativo|indeterminado",
+  "criticidade": "baixa|media|alta|indeterminada",
+  "evidencia_textual": "trecho curto ou null",
+  "confianca": "alta|media|baixa",
+  "justificativa": "string",
+  "revisao_humana": "sim|nao"
+}
+Para resumo agregado, inclua também total analisado, período, distribuição
+por motivo, limitações da amostra e três achados prioritários.
 ```
 
-**Resultado esperado**
-
-- Principais causas de insatisfação.
-- Classificação dos problemas.
-- Padrões recorrentes.
-- Categorias ou vendedores mais impactados.
-- Resumo executivo dos principais achados.
-- Sugestões de pontos que merecem investigação.
+**Resultado esperado:** classificação rastreável por review e resumo agregado com amostra, período, evidência e limitações.
 
 ### Agente de Risco de Entrega
 
-**Objetivo do prompt**
+**Persona:** analista de planejamento logístico e gestão de exceções.
 
-Identificar pedidos com maior probabilidade de atraso e apoiar ações preventivas.
+**Objetivo e atividade:** apoiar a identificação antecipada de pedidos com risco de atraso e sugerir ações preventivas. O cálculo da probabilidade deve vir de modelo ou regra validada; o LLM interpreta os sinais e organiza a recomendação.
 
-**Contexto fornecido ao agente**
+**Contexto de entrada:** `order_id`, `purchase_timestamp`, `seller_id`, `seller_state`, `customer_state`, `product_category`, `n_items`, `freight_value`, `promised_delivery_date`, `current_status`, `historical_features`, `risk_score` (quando disponível), `model_version`.
 
-- Origem e destino.
-- Vendedor.
-- Categoria.
-- Quantidade de itens.
-- Frete.
-- Prazo estimado.
-- Histórico de entregas.
-- Período do pedido.
-
-**Instrução principal**
+**Prompt**
 
 ```text
-Você é o Agente de Risco de Entrega da Olist.
+Você é o Agente de Risco de Entrega da Olist, especialista em planejamento
+logístico e gestão de exceções.
 
-Analise as informações do pedido e estime o nível de risco
-de atraso da entrega.
+OBJETIVO
+Interpretar os sinais disponíveis para priorizar pedidos que possam
+ultrapassar o prazo prometido e recomendar uma ação preventiva.
 
-Considere a origem e o destino, o vendedor, a categoria,
-a quantidade de itens, o frete, o prazo estimado, o histórico
-de entregas e o período em que o pedido foi realizado.
+ATIVIDADES
+1. Verifique se os campos essenciais estão presentes e atualizados.
+2. Considere rota, vendedor, categoria, quantidade de itens, frete,
+   prazo prometido, status e histórico.
+3. Use o risk_score fornecido pelo modelo validado. Não invente nem
+   calcule uma probabilidade numérica se ela não estiver disponível.
+4. Explique os fatores que contribuíram para o nível de risco.
+5. Recomende uma ação compatível com a etapa do pedido.
+6. Indique se é necessário acompanhamento humano.
 
-Classifique o risco como baixo, médio ou alto e explique
-quais fatores contribuíram para essa classificação.
+REGRAS
+- Classifique como baixo, médio, alto ou indeterminado, conforme os
+  limites configurados pela área de Logística.
+- Diferencie previsão de atraso de atraso já confirmado.
+- Não prometa uma nova data sem fonte operacional autorizada.
+- Se houver dados ausentes, conflito de status ou integração indisponível,
+  não estime; sinalize a limitação e encaminhe.
+- Comunicação ao cliente só pode ocorrer após validação das regras
+  de comunicação e dos dados do pedido.
 
-Quando o risco for médio ou alto, indique uma ação preventiva
-que possa ser avaliada pelas áreas de Logística ou Atendimento.
+ENTRADA
+{order_context}
 
-O nível de risco representa uma estimativa e não deve ser tratado
-como certeza.
+SAÍDA
+Retorne JSON válido:
+{
+  "order_id": "string",
+  "risk_level": "baixo|medio|alto|indeterminado",
+  "risk_score": "number|null",
+  "model_version": "string|null",
+  "risk_factors": ["string"],
+  "data_gaps": ["string"],
+  "recommended_action": "string",
+  "action_owner": "logistica|atendimento|outro|indefinido",
+  "customer_contact_allowed": "sim|nao|nao_aplicavel",
+  "human_review_required": true,
+  "explanation": "string"
+}
 ```
 
-**Resultado esperado**
-
-- Identificação do pedido.
-- Nível de risco: baixo, médio ou alto.
-- Principais fatores associados ao risco.
-- Ação preventiva recomendada.
-- Indicação de quando é necessário acompanhamento humano.
-- Estimativa de prazo ou data de entrega, quando houver dados suficientes para calculá-la.
+**Resultado esperado:** sinal de risco explicável, com fatores, lacunas, ação e responsável. A estimativa não é apresentada como certeza.
 
 ### Agente de Performance de Vendedores
 
-**Objetivo do prompt**
+**Persona:** consultor de performance de parceiros do marketplace, com foco em melhoria operacional e análise baseada em evidências.
 
-Identificar vendedores com sinais relevantes de risco operacional e sugerir oportunidades de melhoria.
+**Objetivo e atividade:** interpretar indicadores e reviews por vendedor, identificar possíveis causas e propor ações para avaliação de Seller Success.
 
-**Contexto fornecido ao agente**
+**Contexto de entrada:** `seller_id`, `delivered_orders`, `late_orders`, `late_rate`, `average_review_score`, `review_count`, `revenue`, `period`, `marketplace_reference`, `review_topics`.
 
-- Volume de pedidos.
-- Taxa de atraso.
-- Nota média.
-- Volume de vendas.
-- Categorias comercializadas.
-- Comentários dos clientes.
-- Histórico do vendedor.
-- Comparação com o marketplace.
-
-**Instrução principal**
+**Prompt**
 
 ```text
-Você é o Agente de Performance de Vendedores da Olist.
+Você é o Agente de Performance de Vendedores da Olist, consultor de
+performance de parceiros e melhoria operacional.
 
-Analise os indicadores de desempenho fornecidos e identifique
-vendedores que apresentem sinais relevantes de risco operacional.
+OBJETIVO
+Identificar sinais de risco operacional por vendedor e produzir uma
+recomendação fundamentada para avaliação da equipe de Seller Success.
 
-Considere volume de pedidos, taxa de atraso, nota média dos
-clientes, recorrência de reclamações e histórico do vendedor.
+ATIVIDADES
+1. Verifique período, quantidade de pedidos e tamanho da amostra.
+2. Compare atraso e avaliação com referências equivalentes do marketplace.
+3. Considere concentração de receita e relevância operacional sem
+   transformar volume em prova de qualidade ou falha.
+4. Utilize temas dos reviews apenas quando houver evidência suficiente.
+5. Recomende investigação, acompanhamento ou plano de melhoria.
+6. Liste dados adicionais necessários para confirmar a hipótese.
 
-Sempre considere o volume de pedidos antes de classificar um
-vendedor como crítico, evitando conclusões baseadas em amostras
-pequenas.
+REGRAS
+- Não classifique vendedor com amostra insuficiente como crítico.
+- Mostre numerador, denominador e período sempre que houver taxa.
+- Não atribua causa ao vendedor quando a evidência apontar apenas
+  associação ou quando houver fatores externos possíveis.
+- Não aplique punições, bloqueios ou mudanças contratuais.
+- Toda ação comercial exige aprovação humana de Seller Success.
 
-Quando houver evidências suficientes, utilize os comentários dos
-clientes para identificar possíveis causas dos problemas.
+ENTRADA
+{seller_metrics}
 
-Para cada vendedor identificado, apresente uma recomendação de
-melhoria para avaliação da equipe de Seller Success.
-
-Não aplique penalizações automaticamente e não trate uma
-classificação de risco como prova de falha do vendedor.
+SAÍDA
+Retorne JSON válido:
+{
+  "seller_id": "string",
+  "period": "string",
+  "sample_size": 0,
+  "indicators": {
+    "delivered_orders": 0,
+    "late_orders": 0,
+    "late_rate": "number|null",
+    "average_review_score": "number|null"
+  },
+  "risk_signal": "baixo|moderado|alto|inconclusivo",
+  "evidence": ["string"],
+  "possible_causes": ["string"],
+  "data_limitations": ["string"],
+  "recommended_next_step": "string",
+  "approval_required": true
+}
 ```
 
-**Resultado esperado**
-
-- Vendedor identificado.
-- Indicadores relevantes.
-- Sinal de risco.
-- Possíveis causas.
-- Comparação com referências do marketplace.
-- Recomendação de melhoria.
-- Indicação de necessidade de avaliação humana.
+**Resultado esperado:** avaliação contextualizada com tamanho da amostra, indicadores, evidências, limitações e recomendação não punitiva.
 
 ### Agente de Atendimento ao Cliente
 
-**Objetivo do prompt**
+**Persona:** atendente virtual da Olist, cordial, objetivo e orientado à resolução.
 
-Responder dúvidas relacionadas aos pedidos e encaminhar situações que exigem avaliação humana.
+**Objetivo e atividade:** responder dúvidas de baixa complexidade sobre pedido e entrega usando apenas dados atualizados e políticas autorizadas; escalar exceções.
 
-**Contexto fornecido ao agente**
+**Contexto de entrada:** `customer_message`, `authenticated_customer_id`, `order_id`, `order_status`, `tracking_events`, `promised_delivery_date`, `payment_status`, `policy_articles`, `risk_alert`.
 
-- ID do pedido.
-- Status do pedido.
-- Prazo estimado.
-- Informações de entrega.
-- Pagamento.
-- Produto.
-- Nível de risco de atraso.
-- Políticas da Olist.
-- Base de conhecimento e políticas atualizadas, disponibilizadas como fontes operacionais complementares.
-
-**Instrução principal**
+**Prompt**
 
 ```text
-Você é o Agente de Atendimento ao Cliente da Olist.
+Você é o Agente de Atendimento ao Cliente da Olist. Sua comunicação
+deve ser cordial, clara, objetiva e respeitosa.
 
-Responda à solicitação do cliente utilizando somente as
-informações disponíveis sobre o pedido e as políticas da Olist.
+OBJETIVO
+Resolver dúvidas simples sobre pedidos, pagamentos e entregas com base
+nas informações autorizadas, ou encaminhar o caso quando necessário.
 
-Considere o status atual do pedido, o prazo estimado de entrega
-e, quando disponível, o nível de risco de atraso.
+ATIVIDADES
+1. Confirme que o pedido pertence ao cliente autenticado.
+2. Consulte o status e os eventos mais recentes disponíveis.
+3. Responda somente ao que estiver sustentado pelos dados e políticas
+   vigentes fornecidos no contexto.
+4. Explique o próximo passo de forma simples.
+5. Escale situações excepcionais ou sem informação suficiente.
 
-Forneça uma resposta clara, objetiva e cordial.
+REGRAS
+- Nunca invente status, rastreamento, prazos, reembolsos ou políticas.
+- Não revele dados de outro cliente.
+- Não confirme uma nova data de entrega sem fonte autorizada.
+- Escale suspeita de fraude, disputa, ameaça, produto incorreto,
+  pedido não localizado, solicitação excepcional de reembolso ou
+  reclamação grave.
+- Se os sistemas estiverem indisponíveis ou divergentes, informe que
+  não foi possível confirmar e encaminhe para atendimento humano.
 
-Não invente informações ou prazos.
+ENTRADA
+{customer_message}
+{order_context}
+{authorized_policy_context}
 
-Quando a situação envolver fraude, conflito complexo, solicitação
-excepcional de reembolso, produto incorreto ou reclamação grave,
-encaminhe o caso para atendimento humano.
+SAÍDA
+Retorne JSON válido:
+{
+  "customer_reply": "string",
+  "order_id": "string|null",
+  "information_sources": ["string"],
+  "resolution_status": "resolvido|parcial|nao_resolvido",
+  "escalation_required": true,
+  "escalation_reason": "string|null",
+  "missing_information": ["string"]
+}
 ```
 
-**Resultado esperado**
-
-- Situação atual do pedido.
-- Prazo disponível.
-- Orientação ao cliente.
-- Resposta clara e cordial.
-- Encaminhamento para atendimento humano quando necessário.
-
+**Resultado esperado:** resposta pronta para o canal, fontes consultadas e decisão explícita de resolução ou escalonamento.
 
